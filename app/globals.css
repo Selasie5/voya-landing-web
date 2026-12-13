@@ -4,16 +4,35 @@
   --font-sans: var(--font-tomato-grotesk);
   --color-burnt-orange: #E85412;
   --color-loader-peach: #FFA85C;
+
+  /* Mirrors voya-platform-mobile src/theme/tokens.ts (light palette). */
+  --color-sunset: #E8491F;
+  --color-sunset-deep: #C73A15;
+  --color-sand: #FFF0E9;
+  --color-peach: #FFD3BF;
+  --color-canvas: #F5F5F4;
+  --color-ink: #1C1A19;
+  --color-ink-soft: #2A2624;
+  --color-stone: #6E6760;
+  --color-pebble: #857D76;
+  --color-line: #E8E1D8;
+  --color-line-strong: #CFC7BD;
+
+  --ease-voya: cubic-bezier(0.2, 0, 0, 1);
 }
 
-body,
-button,
-input,
-select,
-textarea,
-input::placeholder,
-textarea::placeholder {
-  font-family: var(--font-tomato-grotesk), sans-serif;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+::selection {
+  background: rgb(232 73 31 / 0.22);
 }
 
 .mesh-gradient {
