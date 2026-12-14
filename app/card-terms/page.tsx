@@ -52,15 +52,6 @@ export default function CardTermsPage() {
         </h1>
         <p className="mt-4 text-sm text-pebble">Last updated {LAST_UPDATED}</p>
 
-        <div className="mt-8 rounded-3xl bg-sand p-6 text-base leading-relaxed text-ink ring-1 ring-peach">
-          <p className="font-medium">The trip wallet and Voya card are not available yet.</p>
-          <p className="mt-2 text-stone">
-            We&apos;re completing licensing with our card partner. These terms describe how the
-            features will work and take effect when they launch in your country. Your card
-            issuer&apos;s cardholder agreement also applies, and it governs if the two ever
-            conflict.
-          </p>
-        </div>
 
         <nav aria-label="On this page" className="mt-10">
           <ol className="grid gap-2 text-sm sm:grid-cols-2">
