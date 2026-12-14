@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Check } from "@phosphor-icons/react/dist/ssr";
 import { JourneyRoute } from "./app-ui";
 import { Reveal } from "./reveal";
-import { BudgetScreen, LockScreen, PlanScreen, SettleScreen } from "./screens";
+import { BudgetScreen, CardScreen, IdeasScreen, LockScreen, PlanScreen, SettleScreen } from "./screens";
 
 type Feature = {
   id: string;
@@ -16,6 +16,19 @@ type Feature = {
 };
 
 const features: Feature[] = [
+  {
+    id: "ai-planner",
+    eyebrow: "AI trip research",
+    title: "The research is done before the group chat wakes up",
+    body: "Name a destination and Voya's planner goes to work, checking current prices and opening details from real sources. You get the best things to do there, what each really costs per person, and what a day there costs at your level.",
+    points: [
+      "10 to 15 ideas suited to your dates and season",
+      "Real per-person prices, shown in your trip's currency",
+      "Flags what sells out, plus tips for getting around and paying",
+      "Add any idea to the plan with one tap",
+    ],
+    screen: <IdeasScreen />,
+  },
   {
     id: "plan",
     eyebrow: "Plan together",
@@ -41,6 +54,19 @@ const features: Feature[] = [
     ],
     screen: <BudgetScreen />,
     photo: { src: "/images/trip-split.jpg", caption: "No awkward money conversations" },
+  },
+  {
+    id: "card",
+    eyebrow: "Your trip card",
+    title: "One card, spend easily in any country",
+    body: "Everyone gets their own virtual Visa that spends from the trip's shared dollar wallet. Tap to pay in Stone Town, on the layover or at duty free. It converts as you pay, and the group sees every purchase as it happens.",
+    points: [
+      "Your own card, spending your share of the pot",
+      "Works wherever Visa does, no cash or bureau needed",
+      "Every purchase visible to the group: who, where, how much",
+      "Assign a purchase to a plan item and it splits itself",
+    ],
+    screen: <CardScreen />,
   },
   {
     id: "split",

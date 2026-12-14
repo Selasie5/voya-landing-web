@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AirplaneTilt,
   CalendarCheck,
@@ -59,6 +59,21 @@ export function Journey() {
   });
   const routeProgress = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
+  // The mobile route must stop at the last stop, not run past its text into the next section.
+  const lastStopRef = useRef<HTMLLIElement>(null);
+  const [mobileRouteHeight, setMobileRouteHeight] = useState(0);
+
+  useEffect(() => {
+    const list = ref.current;
+    const lastStop = lastStopRef.current;
+    if (!list || !lastStop) return;
+    const measure = () => setMobileRouteHeight(lastStop.offsetTop);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section id="how-it-works" className="scroll-mt-8 bg-canvas px-6 pb-28 md:px-12 md:pb-40">
       <div className="mx-auto max-w-6xl">
@@ -96,25 +111,18 @@ export function Journey() {
               style={{ pathLength: shouldReduceMotion ? 1 : routeProgress }}
             />
           </svg>
-          <svg
-            className="absolute bottom-6 left-7 top-7 w-4 md:hidden"
-            viewBox="0 0 16 1000"
-            preserveAspectRatio="none"
+          {/* Mobile: runs from the first stop's centre to the last stop's centre only. */}
+          <div
+            className="absolute left-7 top-7 w-0 -translate-x-1/2 md:hidden"
+            style={{ height: mobileRouteHeight }}
             aria-hidden="true"
           >
-            <line x1="8" y1="0" x2="8" y2="1000" stroke="#CFC7BD" strokeWidth="1.5" strokeDasharray="4 6" vectorEffect="non-scaling-stroke" />
-            <motion.line
-              x1="8"
-              y1="0"
-              x2="8"
-              y2="1000"
-              stroke="#E8491F"
-              strokeWidth="2"
-              strokeLinecap="round"
-              vectorEffect="non-scaling-stroke"
-              style={{ pathLength: shouldReduceMotion ? 1 : routeProgress }}
+            <div className="absolute inset-y-0 left-0 border-l-[1.5px] border-dashed border-line-strong" />
+            <motion.div
+              className="absolute inset-y-0 -left-px w-0.5 origin-top rounded-full bg-sunset"
+              style={{ scaleY: shouldReduceMotion ? 1 : routeProgress }}
             />
-          </svg>
+          </div>
 
           <ol className="relative grid gap-10 md:grid-cols-6 md:gap-6">
             {phases.map((phase, index) => {
@@ -122,6 +130,7 @@ export function Journey() {
               return (
                 <motion.li
                   key={phase.name}
+                  ref={index === phases.length - 1 ? lastStopRef : undefined}
                   className="flex gap-5 md:flex-col md:gap-0"
                   initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}

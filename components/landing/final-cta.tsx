@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Island } from "@phosphor-icons/react/dist/ssr";
 import { WaitlistForm } from "@/components/waitlist-form";
 import { Reveal } from "./reveal";
@@ -33,11 +34,18 @@ export function FinalCta() {
             &copy; {currentYear} Forge Studios Inc. All rights reserved.
           </p>
           <p className="text-white/55">Voya is a product of Forge Studios Inc.</p>
+          <Link
+            href="/card-terms"
+            className="inline-block text-white/75 underline underline-offset-4 hover:text-white"
+          >
+            Card terms
+          </Link>
         </div>
         <p className="max-w-xl text-pretty text-white/55 md:justify-self-end md:pt-9">
-          Forge Studios Inc. is a technology company, not a bank. Voya helps
-          groups plan trips and keep track of shared costs. It does not hold,
-          transfer or take custody of your money.
+          Forge Studios Inc. is a technology company, not a bank. Voya does not
+          hold or take custody of your money. The trip wallet and Voya card,
+          coming soon, are provided by licensed partners, who hold trip funds and
+          issue the cards.
         </p>
       </footer>
     </section>

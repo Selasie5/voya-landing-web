@@ -5,6 +5,7 @@ import { Hero } from "@/components/landing/hero";
 import { Journey } from "@/components/landing/journey";
 import { Manifesto } from "@/components/landing/manifesto";
 import { Moments } from "@/components/landing/moments";
+import { Money } from "@/components/landing/money";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <Manifesto />
       <Journey />
       <Features />
+      <Money />
       <Moments />
       <FinalCta />
     </main>
