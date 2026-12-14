@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   ArrowRight,
   CaretUp,
@@ -5,8 +6,11 @@ import {
   CircleDashed,
   EyeSlash,
   LockSimple,
+  Plus,
   Receipt,
+  Sparkle,
   UsersThree,
+  WifiHigh,
 } from "@phosphor-icons/react/dist/ssr";
 import {
   Avatar,
@@ -283,6 +287,158 @@ export function LockScreen() {
             ) : (
               <StatusPill tone="neutral">Waiting</StatusPill>
             )}
+          </div>
+        ))}
+      </div>
+    </PhoneFrame>
+  );
+}
+
+/** Planner ideas: researched on trip creation, priced per person, one tap to add to the plan. */
+export function IdeasScreen() {
+  const ideas = [
+    {
+      title: "Prison Island boat & tortoises",
+      meta: "Stone Town · 3 hrs",
+      cost: "$60 pp",
+      bookAhead: true,
+      added: true,
+    },
+    {
+      title: "Forodhani night food market",
+      meta: "Stone Town · Evenings",
+      cost: "$12 pp",
+      bookAhead: false,
+      added: false,
+    },
+    {
+      title: "Jozani Forest red colobus walk",
+      meta: "Jozani · Mornings best",
+      cost: "$15 pp",
+      bookAhead: false,
+      added: false,
+    },
+  ];
+
+  return (
+    <PhoneFrame>
+      <TripHeader title="Zanzibar, finally" meta="12–18 Mar · 6 people" />
+      <TripTabs active="Plan" />
+
+      <div className="mt-5 flex items-center gap-2">
+        <span className="grid size-6 place-items-center rounded-full bg-sunset text-white">
+          <Sparkle size={12} weight="fill" />
+        </span>
+        <p className="text-[13px] font-medium text-ink">Researched for your trip</p>
+        <span className="ml-auto text-[11px] text-pebble">14 ideas</span>
+      </div>
+
+      <div className="mt-3 space-y-2">
+        {ideas.map((idea) => (
+          <div key={idea.title} className="rounded-[20px] bg-white p-3">
+            <div className="flex items-start gap-2">
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[13px] font-medium text-ink">{idea.title}</p>
+                <p className="mt-0.5 text-[11px] text-pebble">{idea.meta}</p>
+              </div>
+              {idea.added ? (
+                <StatusPill tone="solid">
+                  <CheckCircle size={11} weight="bold" /> Added
+                </StatusPill>
+              ) : (
+                <span className="grid size-6 place-items-center rounded-full bg-sand text-sunset-deep">
+                  <Plus size={12} weight="bold" />
+                </span>
+              )}
+            </div>
+            <div className="mt-2 flex items-center gap-1.5">
+              <StatusPill tone="neutral">{idea.cost}</StatusPill>
+              {idea.bookAhead && <StatusPill>Book ahead</StatusPill>}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-3 rounded-[20px] bg-white p-3.5">
+        <p className="text-[12px] font-medium text-ink">Daily spend per person</p>
+        <div className="mt-2.5 grid grid-cols-3 gap-1.5 text-center">
+          {[
+            ["Budget", "$35"],
+            ["Mid", "$70", true],
+            ["Comfort", "$140"],
+          ].map(([label, value, active]) => (
+            <div
+              key={label as string}
+              className={`rounded-2xl px-2 py-2 ${active ? "bg-sand ring-1 ring-sunset/40" : "bg-canvas"}`}
+            >
+              <p className="text-[14px] font-medium text-ink">{value}</p>
+              <p className="text-[10px] text-stone">{label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </PhoneFrame>
+  );
+}
+
+/** Trip card: each member's own virtual Visa, spending their share of the pot in any country. */
+export function CardScreen() {
+  const purchases = [
+    { flag: "tz", place: "Forodhani night market", city: "Stone Town", local: "TZS 28,000", usd: "$10.80", who: "Ama" },
+    { flag: "ke", place: "Java House, JKIA", city: "Nairobi layover", local: "KES 1,450", usd: "$11.20", who: "Kofi" },
+    { flag: "ae", place: "Duty free", city: "Dubai", local: "AED 92", usd: "$25.05", who: "Esi" },
+  ];
+
+  return (
+    <PhoneFrame>
+      <TripHeader title="Zanzibar, finally" meta="12–18 Mar · 6 people" />
+      <TripTabs active="Money" />
+
+      <div className="mesh-gradient relative mt-5 aspect-[1.586] overflow-hidden rounded-[20px] p-4 text-white">
+        <div className="relative z-10 flex h-full flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <span className="text-[16px] font-medium tracking-[-0.02em]">voya</span>
+            <WifiHigh size={18} className="rotate-90 text-white/80" />
+          </div>
+          <div className="flex items-end justify-between">
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.12em] text-white/70">Your share left</p>
+              <p className="text-[24px] font-medium leading-none tracking-[-0.03em]">$412.50</p>
+            </div>
+            <div className="text-right">
+              <p className="text-[11px] tracking-[0.18em] text-white/85">•••• 4821</p>
+              <p className="text-[10px] font-medium italic text-white/90">VISA</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="mb-2 mt-4 flex items-center justify-between">
+        <p className="text-[12px] font-medium text-stone">Group spending</p>
+        <StatusPill tone="neutral">Everyone sees this</StatusPill>
+      </div>
+      <div className="space-y-2">
+        {purchases.map((purchase, index) => (
+          <div key={purchase.place} className="flex items-center gap-3 rounded-[20px] bg-white p-3">
+            <Image
+              src={`/flags/${purchase.flag}.svg`}
+              alt=""
+              width={28}
+              height={28}
+              unoptimized
+              className="size-7 shrink-0 rounded-full object-cover ring-1 ring-black/5"
+            />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[13px] font-medium text-ink">{purchase.place}</p>
+              <p className="mt-0.5 flex items-center gap-1 text-[11px] text-pebble">
+                <Avatar name={purchase.who} tone={index} size={14} />
+                {purchase.who} · {purchase.city}
+              </p>
+            </div>
+            <div className="text-right">
+              <p className="text-[13px] font-medium text-ink">{purchase.usd}</p>
+              <p className="text-[10px] text-pebble">{purchase.local}</p>
+            </div>
           </div>
         ))}
       </div>
